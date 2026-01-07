@@ -15,6 +15,14 @@
 //   <div id="score"></div><div id="lives"></div><div id="power"></div>
 // And tilemap.js must set window.LEVELS.
 
+// Fix "needs F11" height issues by using real visible height
+function setAppHeight() {
+  document.documentElement.style.setProperty("--app-h", `${window.innerHeight}px`);
+}
+window.addEventListener("resize", setAppHeight);
+window.addEventListener("orientationchange", setAppHeight);
+setAppHeight();
+
 (() => {
   // ---------- Safety checks ----------
   if (!window.LEVELS || !Array.isArray(window.LEVELS) || window.LEVELS.length === 0) {
@@ -28,6 +36,22 @@
     return;
   }
   const ctx = canvas.getContext("2d");
+
+  // --- High-res rendering WITHOUT changing gameplay zoom ---
+const LOGICAL_W = 960;
+const LOGICAL_H = 540;
+
+function setCanvasHiDPI() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2); // cap at 2 for performance
+  canvas.width = Math.floor(LOGICAL_W * dpr);
+  canvas.height = Math.floor(LOGICAL_H * dpr);
+
+  // Keep the game's coordinate system at 960x540
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+setCanvasHiDPI();
+window.addEventListener("resize", setCanvasHiDPI);
+
 
   const scoreEl = document.getElementById("score");
   const livesEl = document.getElementById("lives");

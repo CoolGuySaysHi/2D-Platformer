@@ -2,23 +2,51 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <!-- Stops iOS from doing weird zoom/resize stuff -->
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
   <title>JS Platformer</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="wrap">
+   <div class="wrap">
+  <div class="stage">
     <canvas id="game" width="960" height="540"></canvas>
-    <div class="hud">
+
+    <div class="hud" id="hud">
       <div><b>Score:</b> <span id="score">0</span></div>
       <div><b>Lives:</b> <span id="lives">3</span></div>
       <div><b>Power:</b> <span id="power">none</span></div>
-      <div class="hint">Move: ← → / A D · Jump: Space / W / ↑ (double jump)</div>
+    </div>
+
+    <div id="touch" aria-label="Touch controls">
+      <div class="left">
+        <button type="button" data-k="ArrowLeft" aria-label="Move left">◀</button>
+        <button type="button" data-k="ArrowRight" aria-label="Move right">▶</button>
+      </div>
+      <div class="right">
+        <button type="button" data-k="Space" aria-label="Jump">⤒</button>
+        <button type="button" data-k="ShiftLeft" aria-label="Dash">⚡</button>
+      </div>
     </div>
   </div>
+</div>
 
-  <!-- important: tilemap FIRST -->
+
+  <!-- IMPORTANT: tilemap FIRST -->
   <script src="tilemap.js"></script>
+
+  <!-- App-height fix (prevents needing F11 / fixes mobile browser bars) -->
+  <script>
+  function setAppHeight() {
+    document.documentElement.style.setProperty("--app-h", `${window.innerHeight}px`);
+  }
+  window.addEventListener("resize", setAppHeight);
+  window.addEventListener("orientationchange", setAppHeight);
+  setAppHeight();
+</script>
+
+
+  <!-- Game code -->
   <script src="game.js"></script>
 </body>
 </html>
