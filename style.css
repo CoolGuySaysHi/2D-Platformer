@@ -74,15 +74,20 @@ html, body {
   position: absolute;
   inset: 0;
   padding: 18px;
+
+  /* NEW: lift the buttons up */
+  padding-bottom: 90px; /* try 70–140 */
+
   z-index: 20;
   justify-content: space-between;
   align-items: flex-end;
   pointer-events: none;
 }
 
+
 #touch .left, #touch .right{
   display: flex;
-  gap: 12px;
+  gap: 20px;
   pointer-events: auto;
 }
 
